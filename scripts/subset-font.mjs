@@ -1,0 +1,5 @@
+// 只把界面用到的字打进字体，几十 KB
+import fs from 'node:fs'; import path from 'node:path'; import subset from 'subset-font'
+const root = path.resolve(import.meta.dirname, '..'), dir = path.join(root, 'node_modules/@fontsource/zcool-qingke-huangyou'), walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])
+const text = walk(path.join(root, 'src')).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(f, 'utf8')).join(''), set = [...new Set(text.match(/[\u2000-\u206f\u3000-\u303f\u4e00-\u9fff\uff00-\uffef×]/g))].join('') + Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('')
+fs.mkdirSync(path.join(root, 'src/assets'), { recursive: true }); const src = fs.readFileSync(path.join(dir, 'files/zcool-qingke-huangyou-chinese-simplified-400-normal.woff2')), out = await subset(src, set, { targetFormat: 'woff2' }); fs.writeFileSync(path.join(root, 'src/assets/title.woff2'), out); fs.copyFileSync(path.join(dir, 'LICENSE'), path.join(root, 'src/assets/FONT-LICENSE.txt')); console.log('字体子集', set.length, '字', (out.length / 1024).toFixed(0) + 'KB')

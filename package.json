@@ -1,0 +1,25 @@
+{
+  "name": "shun-shan-dao",
+  "private": true,
+  "version": "1.0.0",
+  "description": "《顺山倒！》原创 3D 伐木潜行游戏",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "font": "node scripts/subset-font.mjs",
+    "build": "node scripts/subset-font.mjs && vite build && node scripts/release.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "n8ao": "^2.1.2",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource/zcool-kuaile": "^6.0.0",
+    "@fontsource/zcool-qingke-huangyou": "^6.0.0",
+    "playwright-core": "^1.66.1",
+    "subset-font": "^2.10.0",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
